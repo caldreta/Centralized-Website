@@ -143,7 +143,8 @@ export function SearchResults({
                   <li key={row.pharmacy.id}>
                     <article
                       className={cn(
-                        "rounded-2xl border bg-card p-4 shadow-[0_1px_3px_rgb(15_40_40/0.04)] transition-shadow sm:p-5",
+                        "rounded-xl border border-l-4 bg-card p-4 shadow-[0_1px_3px_rgb(15_40_40/0.04)] transition-shadow sm:p-5",
+                        isAvailable(row.best_status) ? "border-l-status-in" : "border-l-status-out",
                         selectedId === row.pharmacy.id && "ring-2 ring-primary/35",
                         !isAvailable(row.best_status) && "opacity-80",
                       )}
@@ -153,13 +154,16 @@ export function SearchResults({
                           type="button"
                           onClick={() => setSelectedId(row.pharmacy.id)}
                           aria-label={`Highlight ${row.pharmacy.name} on the map`}
-                          className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-soft text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                          className={cn(
+                            "grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-80",
+                            isAvailable(row.best_status) ? "bg-status-in" : "bg-status-out",
+                          )}
                         >
                           {index + 1}
                         </button>
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-                            <h2 className="text-base leading-snug font-semibold">
+                            <h2 className="font-heading text-lg leading-snug font-semibold">
                               <Link href={detailsHref} className="hover:text-primary hover:underline">
                                 {row.pharmacy.name}
                               </Link>

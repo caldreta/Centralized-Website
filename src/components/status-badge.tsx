@@ -5,7 +5,7 @@ import type { StockStatus } from "@/lib/pharmalink/types";
 import { cn } from "@/lib/utils";
 
 const STYLES: Record<StockStatus, string> = {
-  in_stock: "bg-status-in/12 text-status-in-text",
+  in_stock: "bg-status-in/18 font-semibold text-status-in-text",
   out_of_stock: "bg-muted text-muted-foreground",
 };
 

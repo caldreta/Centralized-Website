@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 
-import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
 import { MapErrorBoundary } from "./map-error-boundary";
@@ -11,7 +10,11 @@ import type { PharmacyMapProps } from "./types";
 // Leaflet touches `window` on import, so it only loads in the browser.
 const PharmacyMapInner = dynamic(() => import("./pharmacy-map-inner"), {
   ssr: false,
-  loading: () => <Skeleton className="size-full rounded-none" />,
+  loading: () => (
+    <div className="pl-map-loading grid size-full place-items-center text-sm text-muted-foreground">
+      Loading map…
+    </div>
+  ),
 });
 
 export function PharmacyMap({

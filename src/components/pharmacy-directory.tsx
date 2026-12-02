@@ -83,7 +83,7 @@ export function PharmacyDirectory({ pharmacies }: { pharmacies: Pharmacy[] }) {
               <li
                 key={pharmacy.id}
                 className={cn(
-                  "rounded-2xl border bg-card p-4 shadow-[0_1px_3px_rgb(15_40_40/0.04)] sm:p-5",
+                  "rounded-xl border border-l-4 border-l-primary/40 bg-card p-4 shadow-[0_1px_3px_rgb(15_40_40/0.04)] sm:p-5",
                   selectedId === pharmacy.id && "ring-2 ring-primary/35",
                 )}
               >

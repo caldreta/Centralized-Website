@@ -84,8 +84,8 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --status-in: oklch(0.55 0.13 155);
-  --status-in-text: oklch(0.42 0.11 155);
+  --status-in: oklch(0.62 0.17 142);
+  --status-in-text: oklch(0.38 0.12 146);
   --status-low: oklch(0.72 0.14 75);
   --status-low-text: oklch(0.47 0.11 60);
   --status-out: oklch(0.62 0.02 230);
@@ -162,6 +162,16 @@
   );
   -webkit-mask-image: radial-gradient(ellipse 70% 90% at 82% 38%, #000 25%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 90% at 82% 38%, #000 25%, transparent 75%);
+}
+
+/* Map loading state: flat contour lines */
+.pl-map-loading {
+  background-color: var(--secondary);
+  background-image: repeating-radial-gradient(
+    circle at 70% 40%,
+    transparent 0 22px,
+    oklch(0.4 0.085 165 / 0.1) 22px 23.5px
+  );
 }
 
 /* Leaflet map pins (built with L.divIcon) */
