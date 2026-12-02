@@ -21,7 +21,7 @@ export function SearchForm({
       action="/search"
       role="search"
       className={cn(
-        "flex w-full items-center gap-2 rounded-2xl border bg-card p-1.5 shadow-[0_2px_8px_rgb(15_40_40/0.05)] transition-shadow focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30",
+        "flex w-full items-center gap-2 rounded-xl border-2 border-primary/25 bg-card p-1.5 shadow-[0_3px_0_oklch(0.4_0.085_165/0.12)] transition-shadow focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30",
         className,
       )}
     >
@@ -50,7 +50,7 @@ export function SearchForm({
       />
       <Button
         type="submit"
-        className={cn("shrink-0 rounded-xl font-semibold", lg ? "h-11 px-5 text-base sm:h-12 sm:px-6" : "h-10 px-5")}
+        className={cn("shrink-0 rounded-lg font-semibold", lg ? "h-11 px-5 text-base sm:h-12 sm:px-6" : "h-10 px-5")}
       >
         Search
       </Button>

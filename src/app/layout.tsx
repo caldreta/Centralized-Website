@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Figtree, Fraunces, Geist_Mono } from "next/font/google";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -7,7 +7,8 @@ import { isDatabaseConfigured } from "@/lib/pharmalink/source";
 
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-sans", subsets: ["latin"] });
+const figtree = Figtree({ variable: "--font-sans", subsets: ["latin"] });
+const fraunces = Fraunces({ variable: "--font-display", subsets: ["latin"], style: ["normal", "italic"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -20,13 +21,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f766e",
+  themeColor: "#1f5a45",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const demo = !isDatabaseConfigured();
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${figtree.variable} ${fraunces.variable} ${geistMono.variable} h-full antialiased`}>
       {/* pb-16 keeps content clear of the phone tab bar */}
       <body className="flex min-h-full flex-col pb-16 sm:pb-0">
         {demo && (
