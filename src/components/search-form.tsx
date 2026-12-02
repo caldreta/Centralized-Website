@@ -1,8 +1,13 @@
+"use client";
+
 import { Search } from "lucide-react";
 import Form from "next/form";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+
+const EXAMPLES = ["Paracetamol", "Amoxicillin", "Losartan", "Metformin", "Cetirizine", "Salbutamol", "Omeprazole"];
 
 export function SearchForm({
   defaultValue = "",
@@ -16,6 +21,13 @@ export function SearchForm({
   className?: string;
 }) {
   const lg = size === "lg";
+  // On the home page the example in the box changes now and then, so it never feels static.
+  const [exampleIdx, setExampleIdx] = useState(0);
+  useEffect(() => {
+    if (!lg || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setExampleIdx((i) => (i + 1) % EXAMPLES.length), 3500);
+    return () => clearInterval(id);
+  }, [lg]);
   return (
     <Form
       action="/search"
@@ -42,7 +54,7 @@ export function SearchForm({
         autoComplete="off"
         autoFocus={autoFocus}
         defaultValue={defaultValue}
-        placeholder="Medicine name, e.g. Paracetamol"
+        placeholder={`Medicine name, e.g. ${lg ? EXAMPLES[exampleIdx] : "Paracetamol"}`}
         className={cn(
           "min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground",
           lg ? "h-11 text-base sm:h-12 sm:text-lg" : "h-10 text-base",

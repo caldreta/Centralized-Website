@@ -164,6 +164,16 @@
   mask-image: radial-gradient(ellipse 70% 90% at 82% 38%, #000 25%, transparent 75%);
 }
 
+/* Suggestions fade in when the theme changes */
+@keyframes pl-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.pl-fade { animation: pl-fade 0.35s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .pl-fade { animation: none; }
+}
+
 /* Map loading state: flat contour lines */
 .pl-map-loading {
   background-color: var(--secondary);
