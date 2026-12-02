@@ -29,7 +29,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border/70">
+      <section className="relative z-10 overflow-x-clip border-b border-border/70">
         {/* contour lines, like a map of the pilot area */}
         <div aria-hidden="true" className="pl-contours pointer-events-none absolute inset-0" />
         <div className="relative mx-auto max-w-6xl space-y-8 px-4 pt-14 pb-16 sm:pt-24 sm:pb-24">

@@ -3,7 +3,14 @@ import "server-only";
 import { cacheLife } from "next/cache";
 import { connection } from "next/server";
 
-import { bestStatus, compareStatus, DAY_ORDER, sanitizeSearchTerm, toHHMM } from "./format";
+import {
+  bestStatus,
+  compareStatus,
+  DAY_ORDER,
+  medicineLabel,
+  sanitizeSearchTerm,
+  toHHMM,
+} from "./format";
 import { getDataSource } from "./source";
 import type { MedicineAvailability, Pharmacy, PharmacySearchResult } from "./types";
 import type { OpeningHoursViewRow, PharmacyViewRow, ProductAvailabilityViewRow } from "./views";
@@ -107,6 +114,47 @@ export async function searchMedicines(rawQuery: string): Promise<PharmacySearchR
     (a, b) =>
       compareStatus(a.best_status, b.best_status) || a.pharmacy.name.localeCompare(b.pharmacy.name),
   );
+}
+
+/**
+ * Names for the search box dropdown: only medicines that are in stock somewhere
+ * (the same ones the results page shows by default), so a suggestion always
+ * leads to a result. Generic names come first, then "Generic (Brand)".
+ */
+export type Suggestion = {
+  /** What the dropdown shows, e.g. "Paracetamol (Biogesic)". */
+  label: string;
+  /** What gets searched when it is picked: the brand if there is one, else the generic. */
+  query: string;
+};
+
+export async function suggestMedicines(rawQuery: string, limit = 6): Promise<Suggestion[]> {
+  await connection();
+  const term = sanitizeSearchTerm(rawQuery);
+  if (term.length < 2) return [];
+
+  const source = await getDataSource();
+  const rows = await source.searchProducts(term);
+
+  const lower = term.toLowerCase();
+  const seen = new Map<string, Suggestion>();
+  for (const row of rows) {
+    const item = toAvailability(row);
+    if (item.stock_status !== "in_stock") continue;
+    const options: Suggestion[] = [{ label: item.generic_name, query: item.generic_name }];
+    if (item.brand_name) options.push({ label: medicineLabel(item), query: item.brand_name });
+    for (const option of options) {
+      const key = option.label.toLowerCase();
+      if (key.includes(lower) && !seen.has(key)) seen.set(key, option);
+    }
+  }
+  const rank = ({ label }: Suggestion) => {
+    const l = label.toLowerCase();
+    return (l.startsWith(lower) ? 0 : 2) + (label.includes("(") ? 1 : 0);
+  };
+  return [...seen.values()]
+    .sort((a, b) => rank(a) - rank(b) || a.label.localeCompare(b.label))
+    .slice(0, limit);
 }
 
 export async function getPharmacyStock(id: string): Promise<MedicineAvailability[]> {
