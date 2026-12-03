@@ -3,8 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { askAssistant, BUSY_MESSAGE, isAssistantEnabled } from "@/lib/pharmalink/assistant";
 
 // Best-effort limits (per server instance): protects the free quota from abuse.
-const PER_IP_PER_MINUTE = 6;
-const DAILY_CAP = 800;
+const PER_IP_PER_MINUTE = 20;
+const DAILY_CAP = 1500;
 const hits = new Map<string, number[]>();
 let day = "";
 let dayCount = 0;

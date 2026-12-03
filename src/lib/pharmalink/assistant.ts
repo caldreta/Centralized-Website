@@ -87,36 +87,35 @@ const SCHEMA = {
 class BusyError extends Error {}
 
 async function extractIntent(message: string, previous: string): Promise<Intent> {
-  const model = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
-  const text = previous ? `Previous question: ${previous}\nMessage: ${message}` : message;
-  let res: Response;
-  try {
-    res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {
+  const models = [process.env.GEMINI_MODEL || "gemini-flash-lite-latest", "gemini-flash-latest"];
+  const text = previous ? `Previous question: ${previous}
+Message: ${message}` : message;
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: SYSTEM }] },
+    contents: [{ role: "user", parts: [{ text }] }],
+    generationConfig: { responseMimeType: "application/json", responseSchema: SCHEMA, temperature: 0.2, maxOutputTokens: 300 },
+  });
+  // Try the main model, then a backup model, so one busy model does not take the assistant down.
+  let res: Response | null = null;
+  for (const model of models) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: "POST",
-        headers: {
-          "content-type": "application/json",
-          "x-goog-api-key": process.env.GEMINI_API_KEY ?? "",
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM }] },
-          contents: [{ role: "user", parts: [{ text }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema: SCHEMA,
-            temperature: 0.2,
-            maxOutputTokens: 300,
-          },
-        }),
-        signal: AbortSignal.timeout(8000),
+        headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY ?? "" },
+        body,
+        signal: AbortSignal.timeout(7000),
         cache: "no-store",
-      },
-    );
-  } catch {
-    throw new BusyError();
+      });
+      if (r.ok) {
+        res = r;
+        break;
+      }
+      console.error(`[assistant] ${model} returned HTTP ${r.status}`);
+    } catch (e) {
+      console.error(`[assistant] ${model} failed:`, e instanceof Error ? e.message : e);
+    }
   }
-  if (!res.ok) throw new BusyError();
+  if (!res) throw new BusyError();
   try {
     const data = await res.json();
     const raw = JSON.parse(data.candidates[0].content.parts[0].text);
