@@ -1,7 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-import { Assistant } from "@/components/assistant";
 import { PharmacyMap } from "@/components/map/pharmacy-map";
 import { PopularSearches } from "@/components/popular-searches";
 import { SearchForm } from "@/components/search-form";
@@ -52,8 +51,6 @@ export default async function HomePage() {
           <PopularSearches />
         </div>
       </section>
-
-      <Assistant className="mx-auto mt-10 w-[calc(100%-2rem)] max-w-3xl" />
 
       <section aria-labelledby="how-heading" className="mx-auto w-full max-w-6xl px-4 py-14">
         <h2 id="how-heading" className="sr-only">
