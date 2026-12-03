@@ -122,7 +122,7 @@ export function SearchForm({
       action="/search"
       role="search"
       className={cn(
-        "relative flex w-full items-center gap-2 rounded-xl border-2 border-primary/25 bg-card p-1.5 shadow-[0_3px_0_oklch(0.4_0.085_165/0.12)] transition-shadow focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30",
+        "relative flex w-full items-center gap-2 rounded-xl border-2 border-primary/25 bg-card p-1.5 shadow-[0_3px_0_oklch(0.48_0.19_260/0.16)] transition-shadow focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30",
         className,
       )}
     >
@@ -174,7 +174,7 @@ export function SearchForm({
           id={listId}
           role="listbox"
           aria-label="Medicine suggestions"
-          className="pl-fade absolute top-full right-0 left-0 z-40 mt-2 overflow-hidden rounded-xl border-2 border-primary/25 bg-card py-1 shadow-[0_10px_24px_oklch(0.25_0.04_165/0.14)]"
+          className="pl-fade absolute top-full right-0 left-0 z-40 mt-2 overflow-hidden rounded-xl border-2 border-primary/25 bg-card py-1 shadow-[0_10px_24px_oklch(0.24_0.06_258/0.16)]"
         >
           {suggestions.map((s, i) => (
             <li

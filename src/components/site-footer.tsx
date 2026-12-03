@@ -5,13 +5,13 @@ import { NAV_ITEMS } from "@/components/nav/nav-config";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-border/70 bg-secondary/60">
+    <footer className="mt-auto border-t border-foreground bg-foreground text-background">
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-sm sm:grid-cols-[1fr_auto]">
         <div className="max-w-xl space-y-2">
           <p className="font-heading flex items-center gap-2 text-lg font-semibold">
-            <Logo className="size-6" /> PharmaLink
+            <Logo className="size-6 text-sky" /> PharmaLink
           </p>
-          <p className="text-muted-foreground">
+          <p className="text-background/70">
             Stock is reported by each participating pharmacy and can change before you arrive.
             For urgent needs, call ahead. PharmaLink does not sell medicines, take orders or
             accept payments.
@@ -21,7 +21,7 @@ export function SiteFooter() {
           <ul className="flex gap-4 sm:flex-col sm:gap-2 sm:text-right">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="text-muted-foreground hover:text-foreground">
+                <Link href={item.href} className="text-background/70 hover:text-background">
                   {item.label}
                 </Link>
               </li>
@@ -29,7 +29,7 @@ export function SiteFooter() {
           </ul>
         </nav>
       </div>
-      <p className="mx-auto max-w-6xl px-4 pb-6 text-xs text-muted-foreground">
+      <p className="mx-auto max-w-6xl px-4 pb-6 text-xs text-background/60">
         Lyceum of the Philippines University – Cavite · Pilot: Trece Martires, Tanza and General
         Trias · Map © OpenStreetMap contributors
       </p>

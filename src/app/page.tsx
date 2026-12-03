@@ -29,19 +29,19 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative z-10 overflow-x-clip border-b border-border/70">
+      <section className="relative z-10 overflow-x-clip border-b border-border/70 bg-gradient-to-b from-[oklch(0.935_0.045_248)] to-background">
         {/* contour lines, like a map of the pilot area */}
         <div aria-hidden="true" className="pl-contours pointer-events-none absolute inset-0" />
         <div className="relative mx-auto max-w-6xl space-y-8 px-4 pt-14 pb-16 sm:pt-24 sm:pb-24">
-          <p className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-warm uppercase">
-            <span className="h-px w-8 bg-warm" aria-hidden="true" />
+          <p className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-sky uppercase">
+            <span className="h-px w-8 bg-sky" aria-hidden="true" />
             {pharmacies.length > 0
               ? `${pharmacies.length} ${pharmacies.length === 1 ? "pharmacy" : "pharmacies"} in Trece Martires, Tanza & General Trias`
               : "Pilot pharmacies in Trece Martires, Tanza & General Trias are joining soon"}
           </p>
           <div className="max-w-2xl space-y-4">
             <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl">
-              Find your medicine <em className="font-medium text-primary italic">before you leave home</em>
+              Find your medicine <span className="text-primary">before you leave home</span>
             </h1>
             <p className="max-w-xl text-pretty text-muted-foreground sm:text-lg">
               See which nearby pharmacies have it in stock, so you only make one trip.
@@ -59,7 +59,7 @@ export default async function HomePage() {
         <ol className="grid gap-8 sm:grid-cols-3 sm:gap-0">
           {STEPS.map((step, i) => (
             <li key={step.title} className="flex gap-4 sm:block sm:border-l sm:border-border sm:px-8 sm:first:border-l-0 sm:first:pl-0">
-              <span className="font-heading text-5xl leading-none font-medium text-warm sm:block" aria-hidden="true">
+              <span className="font-heading text-5xl leading-none font-medium text-sky sm:block" aria-hidden="true">
                 {i + 1}
               </span>
               <div className="sm:mt-3">

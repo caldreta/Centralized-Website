@@ -54,7 +54,7 @@ export function PopularSearches({ className }: { className?: string }) {
             className={cn(
               "border-b-2 pb-0.5 text-xs font-semibold tracking-wide uppercase transition-colors",
               i === active
-                ? "border-warm text-foreground"
+                ? "border-sky text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >

@@ -44,8 +44,8 @@ export default function AboutPage() {
           className="pl-contours pointer-events-none absolute inset-0"
         />
         <div className="relative mx-auto max-w-3xl space-y-3 px-4 py-10 sm:py-14">
-          <p className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-warm uppercase">
-            <span className="h-px w-8 bg-warm" aria-hidden="true" />
+          <p className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-sky uppercase">
+            <span className="h-px w-8 bg-sky" aria-hidden="true" />
             Capstone project · LPU–Cavite
           </p>
           <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
