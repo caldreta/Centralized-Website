@@ -10,11 +10,16 @@ import type { AssistantReply } from "@/lib/pharmalink/assistant";
 
 type Msg = { role: "user"; text: string } | { role: "bot"; reply: AssistantReply };
 
-const EXAMPLES = ["Which pharmacy in Tanza has paracetamol and is open now?", "May cetirizine ba sa General Trias?"];
+const EXAMPLES = [
+  "Closest pharmacy with paracetamol?",
+  "Which pharmacies are open now in Tanza?",
+  "May cetirizine ba sa General Trias?",
+];
 const FALLBACK: AssistantReply = {
   kind: "busy",
   message: "The assistant is unavailable right now. Please use the search box.",
   pharmacies: [],
+  nearest: false,
   searchHref: null,
 };
 
@@ -24,7 +29,7 @@ export function AssistantBox() {
   const [text, setText] = useState("");
   const [loading, setLoading] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
-  const { position } = useUserLocation();
+  const { position, requestLocation } = useUserLocation();
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -47,13 +52,17 @@ export function AssistantBox() {
       const res = await fetch("/api/assist", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ message: q }),
+        body: JSON.stringify({ message: q, previous: [...msgs].reverse().find((x) => x.role === "user")?.text ?? "" }),
       });
       const data = await res.json();
       if (data && typeof data.message === "string" && Array.isArray(data.pharmacies)) reply = data;
     } catch {}
     setMsgs((m) => [...m, { role: "bot", reply }]);
     setLoading(false);
+  }
+
+  function sorted(r: AssistantReply) {
+    return [...r.pharmacies].sort((a, b) => (position ? distanceKm(position, a) - distanceKm(position, b) : 0));
   }
 
   return (
@@ -102,8 +111,17 @@ export function AssistantBox() {
               ) : (
                 <div key={i} className="space-y-2">
                   <p className="max-w-[90%] rounded-2xl rounded-bl-sm bg-secondary px-3 py-2">{m.reply.message}</p>
-                  {[...m.reply.pharmacies]
-                    .sort((a, b) => (position ? distanceKm(position, a) - distanceKm(position, b) : 0))
+                  {m.reply.nearest && m.reply.pharmacies.length > 0 &&
+                    (position ? (
+                      <p className="max-w-[90%] rounded-2xl rounded-bl-sm bg-brand-soft px-3 py-2 font-medium">
+                        Closest to you: {sorted(m.reply)[0].name}, about {distanceKm(position, sorted(m.reply)[0]).toFixed(1)} km away.
+                      </p>
+                    ) : (
+                      <button type="button" onClick={requestLocation} className="rounded-full border border-primary/25 bg-card px-3 py-1.5 text-xs text-primary hover:bg-secondary">
+                        Use my location to find the closest
+                      </button>
+                    ))}
+                  {sorted(m.reply)
                     .map((p) => (
                       <div key={p.id} className="rounded-lg border border-l-4 border-l-status-in bg-card p-3">
                         <Link href={`/pharmacies/${p.id}`} onClick={() => setOpen(false)} className="font-semibold text-primary hover:underline">
@@ -113,7 +131,11 @@ export function AssistantBox() {
                           {p.address}
                           {position && ` · ${distanceKm(position, p).toFixed(1)} km away`}
                         </p>
-                        <p className="text-xs text-muted-foreground">{p.openText}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {p.openText}
+                          {p.needsPrescription && " · Prescription required"}
+                        </p>
+                        {p.medicines.length > 0 && <p className="text-xs">In stock: {p.medicines.join(", ")}</p>}
                         <div className="mt-1.5 flex gap-3 text-xs">
                           <a href={directionsUrl(p)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
                             <MapPin className="size-3.5" /> Directions

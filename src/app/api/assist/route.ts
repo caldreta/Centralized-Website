@@ -17,9 +17,11 @@ export async function POST(request: NextRequest) {
   if (!isAssistantEnabled()) return NextResponse.json({ error: "disabled" }, { status: 404 });
 
   let message = "";
+  let previous = "";
   try {
     const body = await request.json();
     if (typeof body?.message === "string") message = body.message.trim().slice(0, 300);
+    if (typeof body?.previous === "string") previous = body.previous.slice(0, 300);
   } catch {}
   if (message.length < 2) return NextResponse.json({ error: "empty" }, { status: 400 });
 
@@ -39,6 +41,6 @@ export async function POST(request: NextRequest) {
   if (hits.size > 2000) hits.clear();
   dayCount++;
 
-  const reply = await askAssistant(message);
+  const reply = await askAssistant(message, previous);
   return NextResponse.json(reply, { headers: { "Cache-Control": "no-store" } });
 }
