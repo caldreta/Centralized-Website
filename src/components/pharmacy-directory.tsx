@@ -15,7 +15,7 @@ import type { Pharmacy } from "@/lib/pharmalink/types";
 import { cn } from "@/lib/utils";
 
 export function PharmacyDirectory({ pharmacies }: { pharmacies: Pharmacy[] }) {
-  const { position } = useUserLocation();
+  const { position, gpsPosition, location } = useUserLocation();
   const [city, setCity] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [view, setView] = useState<ListMapView>("list");
@@ -97,7 +97,10 @@ export function PharmacyDirectory({ pharmacies }: { pharmacies: Pharmacy[] }) {
                 {distance !== null && (
                   <p className="mt-1 inline-flex items-center gap-1 text-sm font-medium">
                     <MapPin className="size-3.5 text-primary" aria-hidden="true" />
-                    {formatDistance(distance)} away
+                    {formatDistance(distance)}{" "}
+                    {location.status === "ready" && location.source === "area"
+                      ? `from ${location.areaName}`
+                      : "away"}
                   </p>
                 )}
 
@@ -125,7 +128,7 @@ export function PharmacyDirectory({ pharmacies }: { pharmacies: Pharmacy[] }) {
         map={
           <PharmacyMap
             className="size-full"
-            user={position}
+            user={gpsPosition}
             selectedId={selectedId}
             onSelect={setSelectedId}
             points={rows.map(({ pharmacy }) => ({

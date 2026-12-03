@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { askForLocationOnce } from "@/hooks/use-user-location";
 import type { Suggestion } from "@/lib/pharmalink/queries";
 import { cn } from "@/lib/utils";
 
@@ -94,11 +95,14 @@ export function SearchForm({
     setValue(query);
     setOpen(false);
     setSuggestions([]);
+    askForLocationOnce();
     router.push(`/search?q=${encodeURIComponent(query)}`);
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === "Escape") {
+      // With the list open, Escape only closes it; the browser would also clear the box.
+      if (showList) e.preventDefault();
       setOpen(false);
       return;
     }
@@ -121,6 +125,7 @@ export function SearchForm({
     <Form
       action="/search"
       role="search"
+      onSubmit={askForLocationOnce}
       className={cn(
         "relative flex w-full items-center gap-2 rounded-xl border-2 border-primary/25 bg-card p-1.5 shadow-[0_3px_0_oklch(0.48_0.19_260/0.16)] transition-shadow focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30",
         className,

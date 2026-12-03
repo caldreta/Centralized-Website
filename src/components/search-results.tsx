@@ -32,7 +32,7 @@ export function SearchResults({
   query: string;
   results: PharmacySearchResult[];
 }) {
-  const { position } = useUserLocation();
+  const { position, gpsPosition, location } = useUserLocation();
   const [showOut, setShowOut] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [view, setView] = useState<ListMapView>("list");
@@ -175,7 +175,10 @@ export function SearchResults({
                           {row.distance !== null && (
                             <p className="mt-1 inline-flex items-center gap-1 text-sm font-medium">
                               <MapPin className="size-3.5 text-primary" aria-hidden="true" />
-                              {formatDistance(row.distance)} away
+                              {formatDistance(row.distance)}{" "}
+                              {location.status === "ready" && location.source === "area"
+                                ? `from ${location.areaName}`
+                                : "away"}
                             </p>
                           )}
                         </div>
@@ -229,7 +232,7 @@ export function SearchResults({
         map={
           <PharmacyMap
             points={points}
-            user={position}
+            user={gpsPosition}
             selectedId={selectedId}
             onSelect={setSelectedId}
             className="size-full"
