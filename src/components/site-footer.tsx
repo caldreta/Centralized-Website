@@ -9,7 +9,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-sm sm:grid-cols-[1fr_auto]">
         <div className="max-w-xl space-y-2">
           <p className="font-heading flex items-center gap-2 text-lg font-semibold">
-            <Logo className="size-6 text-sky" /> PharmaLink
+            <Logo className="size-7 rounded-md bg-white p-0.5" /> PharmaLink
           </p>
           <p className="text-background/70">
             Stock is reported by each participating pharmacy and can change before you arrive.
